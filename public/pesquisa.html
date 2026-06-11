@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesquisa de Atendimentos | Locmed Hospitalar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <img src="img/logo-transparente.png" alt="Locmed Hospitalar" class="logo-img">
+      </div>
+      <div class="nav-right">
+        <a href="index.html" class="btn-pesquisa">🏠 Painel</a>
+        <a href="pesquisa.html" class="btn-painel">🔍 Pesquisa</a>
+      </div>
+    </nav>
+
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="hero">
+        <h1>🔍 Histórico de Atendimentos</h1>
+        <p>Pesquise o histórico de pessoas que já foram atendidas hoje</p>
+      </div>
+
+      <!-- Card de Pesquisa -->
+      <div class="section-card">
+        <div class="section-title">🔍 Buscar Histórico</div>
+        <div class="add-row">
+          <input type="text" id="campo-pesquisa" class="name-input" placeholder="Digite o nome ou sobrenome para pesquisar (Ex: José Maria)">
+        </div>
+      </div>
+
+      <!-- Painel de Resultados -->
+      <div class="section-card">
+        <div class="queue-header">
+          <div class="section-title" style="margin-bottom:0">📋 Resultados da Pesquisa</div>
+          <span class="queue-badge" id="badge-contador-resultados">Encontrados: 0</span>
+        </div>
+
+        <!-- Lista de Resultados de Pesquisa (Cards) -->
+        <div id="lista-pesquisa" class="queue-list">
+          <div class="empty-state">⌨️ Digite o nome da pessoa na barra acima para pesquisar.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- JavaScript -->
+  <script src="js/pesquisa.js"></script>
+</body>
+</html>

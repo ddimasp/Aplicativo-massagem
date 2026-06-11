@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listagem da Massagem | Locmed Hospitalar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <img src="img/logo-transparente.png" alt="Locmed Hospitalar" class="logo-img">
+      </div>
+      <div class="nav-right">
+        <a href="index.html" class="btn-painel">🏠 Painel</a>
+        <a href="pesquisa.html" class="btn-pesquisa">🔍 Pesquisa</a>
+      </div>
+    </nav>
+
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="hero">
+        <h1>🌿 Listagem da Massagem</h1>
+        <p>Gerencie a fila de atendimento diário de forma simples e elegante</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-value" id="stat-aguardando">0</div>
+            <div class="stat-label">Aguardando Atendimento</div>
+          </div>
+          <div class="stat-icon icon-blue">👥</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-value" id="stat-atendidos">0</div>
+            <div class="stat-label">Atendidos Hoje</div>
+            <div class="stat-progress"><div class="stat-progress-fill" id="prog-atendidos"></div></div>
+          </div>
+          <div class="stat-icon icon-green">✅</div>
+        </div>
+      </div>
+
+      <!-- Adicionar -->
+      <div class="section-card">
+        <div class="section-title">➕ Adicionar à Fila</div>
+        <div class="add-row">
+          <input type="text" class="name-input" id="novo-nome" placeholder="Digite o nome completo (Ex: José Maria)">
+          <button class="btn-add" id="adicionar-nome">+ Adicionar</button>
+          <button class="btn-export" id="exportar-nomes">📊 Exportar</button>
+        </div>
+        <div id="mensagem-sucesso" class="msg msg-sucesso" style="display:none">Nome inserido com sucesso!</div>
+        <div id="mensagem-exclusao" class="msg msg-erro" style="display:none"></div>
+        <div id="mensagem-apaga" class="msg msg-erro" style="display:none"></div>
+      </div>
+
+      <!-- Fila de Atendimento -->
+      <div class="section-card">
+        <div class="queue-header">
+          <div class="section-title" style="margin-bottom:0">📋 Fila de Atendimento</div>
+          <span class="queue-badge" id="badge-fila">Fila: 0 | Vagas hoje: 0/15</span>
+        </div>
+        <div class="filter-wrap">
+          <input class="filter-input" id="filterInput" type="text" placeholder="🔍  Filtrar fila de espera..." oninput="filtrarFila()">
+        </div>
+
+        <!-- Tabela original mantida, escondida — usada pela lógica JS -->
+        <table id="tabela-nomes" style="display:none">
+          <thead><tr><th>Nome</th><th>Ação</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <!-- Lista visual nova -->
+        <div class="queue-list" id="queueList">
+          <div class="empty-state">😶 Carregando fila...</div>
+        </div>
+
+        <div class="atualizar-wrap">
+          <button class="btn-atualizar" id="gerar-nomes">🔄 Atualizar Lista</button>
+          <button id="reiniciar" class="btn-reiniciar" style="display:none">↺ Reiniciar</button>
+        </div>
+      </div>
+
+      <!-- Histórico de Atendidos -->
+      <div class="section-card">
+        <div class="historico-header" onclick="toggleHistorico()">
+          <div class="section-title" style="margin-bottom:0">🕑 Histórico de Atendidos</div>
+          <div class="historico-right">
+            <span class="historico-badge" id="badge-historico">0</span>
+            <span class="historico-chevron" id="chevron-historico">▲</span>
+          </div>
+        </div>
+        <div class="historico-list" id="historicoList">
+          <div class="empty-state">Ninguém foi atendido ainda hoje.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/massagem.js"></script>
+</body>
+</html>
